@@ -1,3 +1,4 @@
+ChargeSpot – final candidate
 Python 3.10+. Install pip install -r requirements.txt. Set ADMIN_PASSWORD and SECRET_KEY in Render environment (keep existing values). Start gunicorn --workers 1 --threads 4 app:app. For local development run python app.py. Database migrations are additive; back up before deployment. DATABASE_PATH and BACKUP_PATH can point to a persistent disk; ephemeral Render storage is not durable. HTTPS is supplied by the hosting platform.
 
 Daily SQLite backup and admin download are included. To recover, stop the application, retain the current database, verify the backup with sqlite3 backup.db 'PRAGMA integrity_check;', copy the backup to DATABASE_PATH, and restart. Never commit database files or secrets.
